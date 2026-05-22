@@ -1,0 +1,503 @@
+```html
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <title>LUMENARIA – Objednávka svíček</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: radial-gradient(circle at top, #ffe9d6, #1b1b1f);
+      color: #222;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 100vh;
+    }
+
+    .app {
+      background: #ffffffee;
+      margin: 30px;
+      padding: 24px 28px 28px;
+      border-radius: 18px;
+      max-width: 720px;
+      width: 100%;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(10px);
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .logo {
+      font-size: 28px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    .logo span {
+      color: #e07a3f;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      color: #555;
+      margin-top: 4px;
+    }
+
+    h2 {
+      margin-top: 18px;
+      margin-bottom: 10px;
+      font-size: 18px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #333;
+    }
+
+    .products {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    @media (min-width: 640px) {
+      .products {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .product-card {
+      background: #faf7f4;
+      border-radius: 12px;
+      padding: 12px 14px;
+      border: 1px solid #f0e2d7;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .product-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .product-name {
+      font-weight: 600;
+      font-size: 15px;
+    }
+
+    .product-price {
+      font-weight: 600;
+      color: #e07a3f;
+      font-size: 14px;
+    }
+
+    .product-desc {
+      font-size: 12px;
+      color: #666;
+    }
+
+    .product-qty {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 4px;
+      gap: 8px;
+    }
+
+    .product-qty label {
+      font-size: 13px;
+      color: #444;
+    }
+
+    .product-qty input[type="number"] {
+      width: 80px;
+      padding: 4px 6px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+    }
+
+    .customer {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    @media (min-width: 640px) {
+      .customer {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .field label {
+      font-size: 13px;
+      font-weight: 500;
+      color: #333;
+    }
+
+    .field input {
+      padding: 6px 8px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+    }
+
+    .summary {
+      background: #111827;
+      color: #f9fafb;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .summary-text {
+      font-size: 13px;
+      color: #e5e7eb;
+    }
+
+    .summary-total {
+      font-size: 20px;
+      font-weight: 700;
+      color: #fbbf24;
+      white-space: nowrap;
+    }
+
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: flex-end;
+    }
+
+    button {
+      border: none;
+      border-radius: 999px;
+      padding: 10px 18px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.15s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #f97316, #ea580c);
+      color: white;
+      box-shadow: 0 8px 18px rgba(234, 88, 12, 0.4);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 22px rgba(234, 88, 12, 0.5);
+    }
+
+    .btn-secondary {
+      background: #e5e7eb;
+      color: #111827;
+    }
+
+    .btn-secondary:hover {
+      background: #d1d5db;
+    }
+
+    .btn-primary span.icon {
+      font-size: 16px;
+    }
+
+    .note {
+      margin-top: 10px;
+      font-size: 11px;
+      color: #6b7280;
+      text-align: right;
+    }
+
+    .error {
+      color: #b91c1c;
+      font-size: 12px;
+      margin-top: 4px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="logo"><span>LUMENARIA</span></div>
+      <div class="subtitle">Objednávkový formulář – ukázka FRONTEND (HTML + CSS + JavaScript)</div>
+    </header>
+
+    <form id="orderForm" method="POST" action="https://api.example.com/objednavka">
+      <h2>Vyberte své svíčky</h2>
+
+      <div class="products">
+        <div class="product-card">
+          <div class="product-header">
+            <div class="product-name">Masážní svíčka</div>
+            <div class="product-price">170 Kč</div>
+          </div>
+          <div class="product-desc">
+            Přírodní oleje, vhodná pro masáž i relaxační atmosféru.
+          </div>
+          <div class="product-qty">
+            <label for="qtyMassage">Počet kusů:</label>
+            <input type="number" id="qtyMassage" name="qtyMassage" min="0" value="0" />
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="product-header">
+            <div class="product-name">Sójová svíčka</div>
+            <div class="product-price">180 Kč</div>
+          </div>
+          <div class="product-desc">
+            Ekologický sójový vosk, čisté hoření a jemná vůně.
+          </div>
+          <div class="product-qty">
+            <label for="qtySoy">Počet kusů:</label>
+            <input type="number" id="qtySoy" name="qtySoy" min="0" value="0" />
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="product-header">
+            <div class="product-name">Svíčky s krystaly</div>
+            <div class="product-price">210 Kč</div>
+          </div>
+          <div class="product-desc">
+            Dekorativní svíčky s krystaly – ideální jako dárek.
+          </div>
+          <div class="product-qty">
+            <label for="qtyCrystal">Počet kusů:</label>
+            <input type="number" id="qtyCrystal" name="qtyCrystal" min="0" value="0" />
+          </div>
+        </div>
+      </div>
+
+      <h2>Kontaktní údaje</h2>
+      <div class="customer">
+        <div class="field">
+          <label for="fullName">Jméno a příjmení *</label>
+          <input type="text" id="fullName" name="fullName" required />
+        </div>
+        <div class="field">
+          <label for="email">E-mail *</label>
+          <input type="email" id="email" name="email" required />
+        </div>
+        <div class="field">
+          <label for="phone">Telefon *</label>
+          <input type="tel" id="phone" name="phone" required />
+        </div>
+        <div class="field">
+          <label for="note">Poznámka (nepovinné)</label>
+          <input type="text" id="note" name="note" placeholder="Barva, vůně, speciální přání…" />
+        </div>
+      </div>
+
+      <div class="summary">
+        <div class="summary-text">
+          Celková cena objednávky:<br />
+          <strong id="summaryItems">0 ks svíček</strong>
+        </div>
+        <div class="summary-total" id="totalPrice">0 Kč</div>
+      </div>
+
+      <div id="errorBox" class="error" style="display:none;"></div>
+
+      <div class="buttons">
+        <button type="button" class="btn-secondary" id="emailButton">
+          ✉ Odeslat e-mailem
+        </button>
+        <button type="button" class="btn-primary" id="submitButton">
+          <span class="icon">🕯</span>
+          ODESLAT OBJEDNÁVKU
+        </button>
+      </div>
+      <div class="note">
+        * Ukázková aplikace – data se odesílají na fiktivní API a na školní e-mail.
+      </div>
+    </form>
+  </div>
+
+  <script>
+    // Ceny produktů
+    const PRICE_MASSAGE = 170;
+    const PRICE_SOY = 180;
+    const PRICE_CRYSTAL = 210;
+
+    const qtyMassage = document.getElementById("qtyMassage");
+    const qtySoy = document.getElementById("qtySoy");
+    const qtyCrystal = document.getElementById("qtyCrystal");
+    const totalPriceEl = document.getElementById("totalPrice");
+    const summaryItemsEl = document.getElementById("summaryItems");
+    const errorBox = document.getElementById("errorBox");
+
+    const fullName = document.getElementById("fullName");
+    const email = document.getElementById("email");
+    const phone = document.getElementById("phone");
+    const note = document.getElementById("note");
+
+    const submitButton = document.getElementById("submitButton");
+    const emailButton = document.getElementById("emailButton");
+    const orderForm = document.getElementById("orderForm");
+
+    function parseQty(input) {
+      const value = parseInt(input.value, 10);
+      return isNaN(value) || value < 0 ? 0 : value;
+    }
+
+    function updateTotal() {
+      const m = parseQty(qtyMassage);
+      const s = parseQty(qtySoy);
+      const c = parseQty(qtyCrystal);
+
+      const totalItems = m + s + c;
+      const total =
+        m * PRICE_MASSAGE +
+        s * PRICE_SOY +
+        c * PRICE_CRYSTAL;
+
+      summaryItemsEl.textContent = totalItems + " ks svíček";
+      totalPriceEl.textContent = total + " Kč";
+      return { totalItems, total };
+    }
+
+    qtyMassage.addEventListener("input", updateTotal);
+    qtySoy.addEventListener("input", updateTotal);
+    qtyCrystal.addEventListener("input", updateTotal);
+
+    function validateForm() {
+      errorBox.style.display = "none";
+      errorBox.textContent = "";
+
+      const { totalItems, total } = updateTotal();
+
+      if (!fullName.value.trim() || !email.value.trim() || !phone.value.trim()) {
+        errorBox.textContent = "Vyplňte prosím Jméno a příjmení, E-mail a Telefon.";
+        errorBox.style.display = "block";
+        return false;
+      }
+
+      if (totalItems === 0) {
+        errorBox.textContent = "Zadejte prosím alespoň 1 kus některé svíčky.";
+        errorBox.style.display = "block";
+        return false;
+      }
+
+      return true;
+    }
+
+    function buildOrderSummary() {
+      const m = parseQty(qtyMassage);
+      const s = parseQty(qtySoy);
+      const c = parseQty(qtyCrystal);
+      const { totalItems, total } = updateTotal();
+
+      let lines = [];
+      lines.push("OBJEDNÁVKA SVÍČEK – LUMENARIA");
+      lines.push("------------------------------");
+      lines.push("Zákazník: " + fullName.value);
+      lines.push("E-mail: " + email.value);
+      lines.push("Telefon: " + phone.value);
+      if (note.value.trim()) {
+        lines.push("Poznámka: " + note.value.trim());
+      }
+      lines.push("");
+      lines.push("Objednané zboží:");
+
+      if (m > 0) {
+        lines.push("- Masážní svíčka: " + m + " ks × " + PRICE_MASSAGE + " Kč");
+      }
+      if (s > 0) {
+        lines.push("- Sójová svíčka: " + s + " ks × " + PRICE_SOY + " Kč");
+      }
+      if (c > 0) {
+        lines.push("- Svíčky s krystaly: " + c + " ks × " + PRICE_CRYSTAL + " Kč");
+      }
+
+      lines.push("");
+      lines.push("Celkem: " + totalItems + " ks, cena: " + total + " Kč");
+      lines.push("");
+      lines.push("Děkujeme za objednávku.");
+
+      return lines.join("\n");
+    }
+
+    // Odeslání na fiktivní backend (POST) + otevření e-mailového klienta
+    submitButton.addEventListener("click", function () {
+      if (!validateForm()) return;
+
+      const summary = buildOrderSummary();
+
+      // Ukázkové POST odeslání (fetch) – pro výuku
+      const payload = {
+        fullName: fullName.value,
+        email: email.value,
+        phone: phone.value,
+        note: note.value,
+        qtyMassage: parseQty(qtyMassage),
+        qtySoy: parseQty(qtySoy),
+        qtyCrystal: parseQty(qtyCrystal),
+        summary: summary
+      };
+
+      // Pro výuku: ukázka POST požadavku (v reálu by běžel na serveru)
+      fetch(orderForm.action, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify(payload)
+      }).catch(function () {
+        // Ignorujeme chyby – API je fiktivní
+      });
+
+      // Otevření e-mailového klienta s reálným odesláním
+      const subject = encodeURIComponent("Objednávka svíček – LUMENARIA");
+      const body = encodeURIComponent(summary);
+      const mailtoUrl = "mailto:app@kostka-skola.cz?subject=" + subject + "&body=" + body;
+
+      window.location.href = mailtoUrl;
+    });
+
+    // Samostatné tlačítko jen pro e-mail (bez POST) – pro demonstraci
+    emailButton.addEventListener("click", function () {
+      if (!validateForm()) return;
+      const summary = buildOrderSummary();
+      const subject = encodeURIComponent("Objednávka svíček – LUMENARIA");
+      const body = encodeURIComponent(summary);
+      const mailtoUrl = "mailto:app@kostka-skola.cz?subject=" + subject + "&body=" + body;
+      window.location.href = mailtoUrl;
+    });
+
+    // Inicializace
+    updateTotal();
+  </script>
+</body>
+</html>
+```
